@@ -6,7 +6,7 @@ import os
 import shutil
 from datetime import datetime, timezone
 
-SRC, DATA, OUT = "site_src", "data", "_site"
+SRC, DATA, OUT = "", "esp32-logs", "_site"
 
 shutil.rmtree(OUT, ignore_errors=True)
 os.makedirs(OUT)
