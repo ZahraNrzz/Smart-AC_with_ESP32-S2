@@ -91,7 +91,7 @@ async function load(){
   }));
   rows = parts.flat();
   document.getElementById("dl").href = use.length ? `data/${dev}/combined/${use[use.length-1].slice(0,7)}/${use[use.length-1]}.csv` : "#";
-  document.getElementById("raw").href = `data/${dev}/`;
+  document.getElementById("raw").href = "raw-data.html";
   draw(); status();
 }
 function status(){
