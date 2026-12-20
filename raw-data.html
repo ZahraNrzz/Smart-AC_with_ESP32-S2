@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart AC | Raw sensor data</title>
+<style>
+:root{color-scheme:light dark;font:15px/1.5 system-ui,sans-serif}
+body{max-width:1000px;margin:32px auto;padding:0 18px;background:Canvas;color:CanvasText}
+a{color:LinkText}.device{margin:24px 0}.sensor{padding:14px;margin:10px 0;border:1px solid GrayText;border-radius:9px}
+.files{display:flex;flex-wrap:wrap;gap:8px}.file{padding:7px 10px;border:1px solid GrayText;border-radius:6px;text-decoration:none}
+small{display:block;opacity:.7}#status{opacity:.75}
+</style>
+</head>
+<body>
+<header><h1>Raw sensor data</h1><p>Browse and open CSV files uploaded by the ESP32.</p></header>
+<p><a href="./">← Back to dashboard</a></p>
+<main><p id="status">Loading file list…</p><div id="files"></div></main>
+<script>
+const statusEl=document.getElementById("status");
+const filesEl=document.getElementById("files");
+function fileUrl(device,sensor,day){
+  return "data/"+encodeURIComponent(device)+"/"+encodeURIComponent(sensor)+"/"+day.slice(0,7)+"/"+day+".csv";
+}
+function render(manifest){
+  const devices=manifest.devices||{};
+  const names=Object.keys(devices);
+  if(!names.length){statusEl.textContent="No device data has been published yet.";return;}
+  statusEl.textContent="Select a date to view its CSV file.";
+  names.forEach(device=>{
+    const info=devices[device]||{}, sensorDays=info.sensor_days||{};
+    const sensors=Object.keys(sensorDays).length?Object.keys(sensorDays):(info.sensors||[]);
+    const section=document.createElement("section");section.className="device";
+    const h2=document.createElement("h2");h2.textContent=device;section.appendChild(h2);
+    sensors.forEach(sensor=>{
+      const days=(sensorDays[sensor]||(sensor==="combined"?info.days:[])||[]).slice().sort().reverse();
+      const card=document.createElement("section");card.className="sensor";
+      const h3=document.createElement("h3");h3.textContent=sensor;card.appendChild(h3);
+      if(!days.length){const p=document.createElement("p");p.textContent="No CSV dates listed.";card.appendChild(p);}
+      else{
+        const list=document.createElement("div");list.className="files";
+        days.forEach(day=>{
+          const a=document.createElement("a");a.className="file";a.href=fileUrl(device,sensor,day);
+          a.textContent=day;a.title="Open CSV: "+device+" / "+sensor+" / "+day;
+          list.appendChild(a);
+        });
+        card.appendChild(list);
+      }
+      section.appendChild(card);
+    });
+    filesEl.appendChild(section);
+  });
+}
+async function init(){
+  try{
+    const response=await fetch("manifest.json?t="+Date.now(),{cache:"no-store"});
+    if(!response.ok)throw new Error("manifest.json returned HTTP "+response.status);
+    render(await response.json());
+  }catch(error){statusEl.textContent="Could not load raw file list: "+error.message;}
+}
+init();
+</script>
+</body>
+</html>
