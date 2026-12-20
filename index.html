@@ -84,15 +84,25 @@ function parse(text){
 async function load(){
   const dev = document.getElementById("dev").value;
   const all = manifest.devices[dev].days, use = all.slice(-days);
-  document.getElementById("msg").textContent = use.length ? "" : "No data on GitHub yet for this device.";
+
+  document.getElementById("msg").textContent =
+    use.length ? "" : "No data on GitHub yet for this device.";
+
   const parts = await Promise.all(use.map(async d => {
     const r = await fetch(`data/${dev}/combined/${d.slice(0,7)}/${d}.csv`);
     return r.ok ? parse(await r.text()) : [];
   }));
+
   rows = parts.flat();
-  document.getElementById("dl").href = use.length ? `data/${dev}/combined/${use[use.length-1].slice(0,7)}/${use[use.length-1]}.csv` : "#";
+
+  document.getElementById("dl").href = use.length
+    ? `data/${dev}/combined/${use[use.length-1].slice(0,7)}/${use[use.length-1]}.csv`
+    : "#";
+  
   document.getElementById("raw").href = "raw-data.html";
-  draw(); status();
+
+  draw();
+  status();
 }
 function status(){
   const el = document.getElementById("status");
