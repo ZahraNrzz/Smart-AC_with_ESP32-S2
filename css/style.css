@@ -1,6 +1,6 @@
 
 /* ========================================
-   1. GLOBAL VARIABLES
+   SMART AC - GLOBAL DESIGN SYSTEM
 ======================================== */
 
 :root {
@@ -15,9 +15,13 @@
   --c: #5b8a3c;
   --bad: #b3261e;
 
-  color-scheme: light;
+  --radius: 8px;
+  --radius-lg: 10px;
+
+  --page-padding: clamp(14px, 4vw, 40px);
 }
 
+/* Dark mode */
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #10181d;
@@ -30,14 +34,11 @@
     --b: #e29a54;
     --c: #8fc46a;
     --bad: #ff8a80;
-
-    color-scheme: dark;
   }
 }
 
-
 /* ========================================
-   2. RESET & GLOBAL STYLES
+   RESET & BASE
 ======================================== */
 
 * {
@@ -57,74 +58,64 @@ body {
 
 a {
   color: var(--a);
-  text-decoration: none;
-  transition: color 0.2s ease, opacity 0.2s ease;
-}
-
-a:hover {
-  opacity: 0.85;
 }
 
 button,
 select,
-input {
-  font: inherit;
+a {
+  font-family: inherit;
 }
 
-:focus-visible {
+a:focus-visible,
+button:focus-visible,
+select:focus-visible {
   outline: 2px solid var(--a);
   outline-offset: 3px;
 }
 
-
 /* ========================================
-   3. HEADER & TYPOGRAPHY
+   HEADER & TYPOGRAPHY
 ======================================== */
 
 header {
-  padding: 20px clamp(14px, 4vw, 40px) 8px;
+  padding: 20px var(--page-padding) 8px;
 }
 
 h1 {
   margin: 0;
   font-size: 24px;
   font-weight: 600;
-  line-height: 1.35;
-  color: var(--ink);
+  line-height: 1.4;
 }
 
 h2 {
-  margin: 0 0 8px;
+  margin: 0 0 6px;
   font-size: 15px;
   font-weight: 600;
-  color: var(--ink);
 }
 
 h3 {
   margin: 0 0 12px;
   font-size: 15px;
   font-weight: 600;
-  color: var(--ink);
 }
 
 p {
-  line-height: 1.7;
+  margin-top: 0;
 }
 
-small {
-  display: block;
+header p {
+  margin: 4px 0 0;
   color: var(--mute);
-  font-size: 12px;
 }
-
 
 /* ========================================
-   4. STATUS
+   STATUS
 ======================================== */
 
 #status {
   color: var(--mute);
-  margin-top: 4px;
+  margin-top: 2px;
 }
 
 #status.old {
@@ -132,13 +123,12 @@ small {
 }
 
 #msg {
-  padding: 0 clamp(14px, 4vw, 40px);
+  padding: 0 var(--page-padding);
   color: var(--mute);
 }
 
-
 /* ========================================
-   5. DASHBOARD TOOLBAR
+   DASHBOARD CONTROLS
 ======================================== */
 
 .bar {
@@ -146,7 +136,7 @@ small {
   flex-wrap: wrap;
   gap: 10px;
   align-items: center;
-  padding: 8px clamp(14px, 4vw, 40px) 14px;
+  padding: 8px var(--page-padding) 14px;
 }
 
 select,
@@ -158,8 +148,8 @@ a.btn {
   border: 1px solid var(--line);
   border-radius: 6px;
   padding: 6px 10px;
-  cursor: pointer;
   text-decoration: none;
+  cursor: pointer;
 }
 
 .seg button[aria-pressed="true"] {
@@ -182,21 +172,18 @@ a.btn {
   margin-left: -1px;
 }
 
-
 /* ========================================
-   6. DASHBOARD CURRENT VALUES
+   DASHBOARD LIVE DATA
 ======================================== */
 
 #now {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
   gap: 1px;
-
   background: var(--line);
   border: 1px solid var(--line);
-
-  margin: 0 clamp(14px, 4vw, 40px);
-  border-radius: 8px;
+  margin: 0 var(--page-padding);
+  border-radius: var(--radius);
   overflow: hidden;
 }
 
@@ -217,9 +204,8 @@ a.btn {
   font-size: 13px;
 }
 
-
 /* ========================================
-   7. DASHBOARD CHARTS
+   DASHBOARD CHARTS
 ======================================== */
 
 main {
@@ -228,15 +214,14 @@ main {
     auto-fit,
     minmax(min(100%, 460px), 1fr)
   );
-
   gap: 14px;
-  padding: 14px clamp(14px, 4vw, 40px) 40px;
+  padding: 14px var(--page-padding) 40px;
 }
 
 section {
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius);
   padding: 12px 14px;
 }
 
@@ -245,106 +230,50 @@ canvas {
   height: 230px !important;
 }
 
-
 /* ========================================
-   8. RAW DATA PAGE
+   RAW DATA PAGE
 ======================================== */
 
-/* Page container */
-
-body:has(.device) {
-  max-width: 1000px;
-  margin: 32px auto;
-  padding: 0 18px;
-}
-
-/* Raw data header */
-
-body:has(.device) header {
-  padding: 0 0 8px;
-}
-
-body:has(.device) header p {
-  margin: 6px 0 0;
-  color: var(--mute);
-}
-
-/* Back to dashboard */
-
-.back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-
-  margin: 12px 0 8px;
-  padding: 8px 13px;
-
-  color: var(--a);
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 7px;
-
-  font-weight: 600;
-  transition: background 0.2s ease, transform 0.2s ease;
-}
-
-.back-link:hover {
-  background: var(--line);
-  opacity: 1;
-  transform: translateX(-2px);
-}
-
-/* Raw data main container */
-
-body:has(.device) main {
+/* Main container for raw data page */
+.raw-main {
   display: block;
-  padding: 10px 0 40px;
+  padding-top: 14px;
 }
 
 /* Device section */
-
 .device {
-  margin: 20px 0 28px;
+  margin: 24px 0;
 }
 
 .device > h2 {
   font-size: 18px;
   font-weight: 600;
-  margin: 0 0 12px;
+  margin-bottom: 12px;
+  color: var(--ink);
 }
 
 /* Sensor cards */
-
 .sensor {
   padding: 16px;
   margin: 12px 0;
-
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 9px;
-
-  transition: border-color 0.2s ease;
-}
-
-.sensor:hover {
-  border-color: var(--a);
+  border-radius: var(--radius-lg);
 }
 
 .sensor h3 {
-  margin: 0 0 12px;
-  font-size: 15px;
+  color: var(--ink);
+  margin-bottom: 14px;
 }
 
-/* CSV files container */
-
+/* CSV date links container */
 .files {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-/* Individual CSV date buttons */
-
+/* CSV date buttons */
 .file {
   display: inline-flex;
   align-items: center;
@@ -352,17 +281,17 @@ body:has(.device) main {
 
   padding: 7px 12px;
 
-  color: var(--a);
   background: var(--bg);
+  color: var(--a);
 
   border: 1px solid var(--line);
   border-radius: 6px;
 
+  text-decoration: none;
   font-size: 13px;
   font-weight: 600;
-  font-variant-numeric: tabular-nums;
 
-  text-decoration: none;
+  font-variant-numeric: tabular-nums;
 
   transition:
     background 0.2s ease,
@@ -374,23 +303,70 @@ body:has(.device) main {
 .file:hover {
   background: var(--a);
   border-color: var(--a);
-  color: #ffffff;
-  opacity: 1;
+  color: #fff;
   transform: translateY(-2px);
 }
 
+.sensor small {
+  display: block;
+  color: var(--mute);
+}
+
+#files {
+  min-width: 0;
+}
 
 /* ========================================
-   9. DATA FOOTER / NOTICE
+   BACK TO DASHBOARD BUTTON
 ======================================== */
 
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  margin: 8px var(--page-padding);
+
+  padding: 8px 14px;
+
+  background: var(--panel);
+  color: var(--a);
+
+  border: 1px solid var(--line);
+  border-radius: 6px;
+
+  font-weight: 600;
+  text-decoration: none;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.back-link:hover {
+  background: var(--a);
+  border-color: var(--a);
+  color: #fff;
+}
+
+/* ========================================
+   DASHBOARD FOOTER / NOTICE
+======================================== */
+
+footer {
+  padding: 0 var(--page-padding) 30px;
+  color: var(--mute);
+  font-size: 13px;
+}
+
 .data-footer {
-  margin: 10px clamp(14px, 4vw, 40px) 30px;
+  margin: 10px var(--page-padding) 30px;
   padding: 12px 14px;
 
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
 
   color: var(--ink);
   font-size: 14px;
@@ -408,8 +384,6 @@ body:has(.device) main {
   line-height: 1.7;
 }
 
-/* Raw files button */
-
 .raw-button {
   display: inline-flex;
   align-items: center;
@@ -419,14 +393,12 @@ body:has(.device) main {
   padding: 8px 14px;
 
   background: var(--a);
-  color: #ffffff !important;
+  color: #fff !important;
 
-  border: 1px solid var(--a);
   border-radius: 7px;
-
+  text-decoration: none;
   font-weight: 600;
   white-space: nowrap;
-  text-decoration: none;
 
   transition:
     opacity 0.2s ease,
@@ -442,32 +414,30 @@ body:has(.device) main {
   font-size: 18px;
 }
 
-
 /* ========================================
-   10. RESPONSIVE DESIGN
+   RESPONSIVE
 ======================================== */
 
 @media (max-width: 600px) {
 
   header {
-    padding-top: 18px;
+    padding-top: 16px;
   }
 
   h1 {
     font-size: 21px;
   }
 
-  body:has(.device) {
-    margin: 18px auto;
-    padding: 0 14px;
+  .raw-main {
+    padding-top: 10px;
   }
 
-  .device > h2 {
-    font-size: 17px;
+  .device {
+    margin: 18px 0;
   }
 
   .sensor {
-    padding: 13px;
+    padding: 12px;
   }
 
   .files {
@@ -481,8 +451,7 @@ body:has(.device) main {
 
   .data-footer {
     flex-direction: column;
-    align-items: stretch;
-    padding: 14px;
+    align-items: flex-start;
   }
 
   .raw-button {
@@ -490,6 +459,6 @@ body:has(.device) main {
   }
 
   #now {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, 1fr);
   }
 }

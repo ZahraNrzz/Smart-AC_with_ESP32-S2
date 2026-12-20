@@ -10,11 +10,19 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
 </head>
 <body>
-<header><h1>Raw sensor data</h1><p>Browse and open CSV files uploaded by the ESP32.</p></header>
-<p>
-  <a href="./" class="back-link">← Back to dashboard</a>
-</p>
-<main><p id="status">Loading file list…</p><div id="files"></div></main>
+<header>
+  <h1>Raw sensor data</h1>
+  <p>Browse and open CSV files uploaded by the ESP32.</p>
+</header>
+
+<a class="back-link" href="./">
+  ← Back to dashboard
+</a>
+
+<main class="raw-main">
+  <p id="status">Loading file list…</p>
+  <div id="files"></div>
+</main>
 <script>
 const statusEl=document.getElementById("status");
 const filesEl=document.getElementById("files");
