@@ -34,6 +34,50 @@ canvas{width:100%!important;height:230px!important}
 #msg{padding:0 clamp(14px,4vw,40px);color:var(--mute)}
 footer{padding:0 clamp(14px,4vw,40px) 30px;color:var(--mute);font-size:13px}
 footer a{color:var(--a)}
+.data-footer {
+  margin: 10px clamp(14px, 4vw, 40px) 30px;
+  padding: 20px 24px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.data-footer p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+.raw-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 18px;
+  background: var(--a);
+  color: #fff !important;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.raw-button:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+.raw-button span:last-child {
+  font-size: 18px;
+}
 </style>
 </head>
 <body>
